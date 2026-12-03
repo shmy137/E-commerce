@@ -3,10 +3,11 @@ import { useNavigate, useParams } from "react-router-dom";
 import useProduct from "../hooks/useProdcut.js";
 import useCart from "../hooks/useCart.js";
 import useAuth from "../hooks/useAuth.js";
+import useProducts from "../hooks/useProducts.js";
+import ProductCard from "../components/productcard.jsx";
 
 function ProductDetails() {
-
-  const {user} = useAuth();
+  const { user } = useAuth();
   const navigate = useNavigate();
   const { id } = useParams();
 
@@ -17,22 +18,31 @@ function ProductDetails() {
   const [selectedSize, setSelectedSize] = useState("");
   const [message, setMessage] = useState("");
 
+  const { data: products = [] } = useProducts();
+  
+
   if (isLoading) return <p>Loading...</p>;
   if (error) return <p>Error: {error.message}</p>;
   if (!product) return <p>Product not found</p>;
 
+  const suggestedProducts = products
+    .filter(
+      (item) => item.category === product.category && item.id !== product.id,
+    )
+    .slice(0, 4);
+
   const isAlreadyInCart = Boolean(
     selectedSize &&
-      cartItems.some(
-        (item) => item.id === product.id && item.size === selectedSize,
-      ),
+    cartItems.some(
+      (item) => item.id === product.id && item.size === selectedSize,
+    ),
   );
 
   const handleAddToCart = () => {
-if(!user){
-  navigate("/login");
-  return;
-}
+    if (!user) {
+      navigate("/login");
+      return;
+    }
 
     if (!selectedSize) {
       setMessage("Please select a size");
@@ -100,6 +110,19 @@ if(!user){
 
           {message && <p className="mt-3 text-sm">{message}</p>}
         </div>
+      </div>
+      <div>
+        {suggestedProducts.length > 0 && (
+          <section>
+            <h2 className="text-2xl m-10 font-bold">You May Also Like</h2>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6  mx-5">
+              {suggestedProducts.map((item) => (
+                <ProductCard key={item.id} product={item} />
+              ))}
+            </div>
+          </section>
+        )}
       </div>
     </div>
   );

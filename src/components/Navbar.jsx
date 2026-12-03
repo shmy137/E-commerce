@@ -87,18 +87,17 @@ function Navbar() {
           </Link>
 
           <Link
+            to="/#about"
+            className={`${linkClass} inline-block transition-transform duration-200 hover:scale-105`}
+          >
+            About
+          </Link>
+          <Link
             to="/#featredkicks"
             className={`${linkClass} inline-block transition-transform duration-200 hover:scale-105`}
           >
             Products
           </Link>
-          <Link
-            to="/#footer"
-            className={`${linkClass} inline-block transition-transform duration-200 hover:scale-105`}
-          >
-            Footer
-          </Link>
-
         </div>
 
         {/* Cart, Login and Mobile Menu */}
@@ -133,13 +132,6 @@ function Navbar() {
           <div className="hidden items-center gap-4 md:flex">
             {user ? (
               <>
-                <button
-                  onClick={handleLogout}
-                  className="rounded-full border border-primary/30 px-4 py-2 text-sm font-semibold transition-colors hover:bg-primary hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-                >
-                  Logout
-                </button>
-
                 <div className="relative">
                   <button
                     type="button"
@@ -150,9 +142,14 @@ function Navbar() {
                     className="flex max-w-44 items-center gap-2 rounded-full px-2 py-2 text-sm font-medium transition-colors hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                     title={user.name}
                   >
-                    <UserRound size={17} aria-hidden="true" className="shrink-0" />
+                    <UserRound
+                      size={17}
+                      aria-hidden="true"
+                      className="shrink-0"
+                    />
                     <span className="truncate">{user.name}</span>
                   </button>
+
                   {accountMenuOpen && (
                     <div
                       role="menu"
@@ -163,18 +160,29 @@ function Navbar() {
                         to="/profile"
                         role="menuitem"
                         onClick={() => setAccountMenuOpen(false)}
-                        className="block rounded-md px-3 py-2 text-sm font-medium hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-primary"
+                        className="block rounded-md px-3 py-2.5 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-100 hover:text-primary focus-visible:outline-2 focus-visible:outline-primary"
                       >
                         My Profile
                       </Link>
+
                       <Link
                         to="/orders"
                         role="menuitem"
                         onClick={() => setAccountMenuOpen(false)}
-                        className="block rounded-md px-3 py-2 text-sm font-medium hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-primary"
+                        className="block rounded-md px-3 py-2.5 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-100 hover:text-primary focus-visible:outline-2 focus-visible:outline-primary"
                       >
                         Orders
                       </Link>
+
+                      <div className="my-1 border-t border-gray-200" />
+
+                      <button
+                        role="menuitem"
+                        onClick={handleLogout}
+                        className="block w-full rounded-md px-3 py-2.5 text-left text-sm font-medium text-red-600 transition-colors hover:bg-red-50 focus-visible:outline-2 focus-visible:outline-red-500"
+                      >
+                        Logout
+                      </button>
                     </div>
                   )}
                 </div>
@@ -292,8 +300,7 @@ function Navbar() {
 
                 <button
                   onClick={handleLogout}
-                className="block rounded-full bg-primary px-5 py-3 text-center text-sm font-semibold text-background transition hover:bg-accent hover:text-primary"
-
+                  className="block rounded-full bg-primary px-5 py-3 text-center text-sm font-semibold text-background transition hover:bg-accent hover:text-primary"
                 >
                   Logout
                 </button>

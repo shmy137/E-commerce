@@ -17,6 +17,7 @@ import Checkout from "../pages/Checkout.jsx";
 import OrderSuccess from "../pages/OrderSuccess.jsx";
 import Orders from "../pages/Order.jsx";
 import Wishlist from "../pages/Wishlist.jsx";
+import PublicRoute from "../components/PublicRoute.jsx";
 
 function Router() {
   return (
@@ -46,8 +47,13 @@ function Router() {
 
           <Route path="/wishlist" element={<Wishlist />} />
 
-          <Route path="/register" element={<Register />} />
-          <Route path="/login" element={<Login />} />
+          <Route element={<PublicRoute />}>
+            <Route path="/login" element={<Login />} />
+            <Route path="/register" element={<Register />} />
+          </Route>
+
+          {/* <Route path="/register" element={<Register />} /> */}
+          {/* <Route path="/login" element={<Login />} /> */}
 
           <Route path="/checkout" element={<Checkout />} />
           <Route path="/order-success" element={<OrderSuccess />} />
