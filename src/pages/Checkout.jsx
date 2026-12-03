@@ -67,6 +67,7 @@ function Checkout() {
       // Prepare order details
       const orderData = {
         userId: user.id,
+        userName : user.name,
         items: cartItems.map((item) => ({
           id: item.id,
           name: item.name,

@@ -6,10 +6,10 @@ const response = await fetch(`${API_URL}?email=${encodeURIComponent(email)}`);
 if(!response.ok){
     throw new Error("unable to connect")
 }
-const admins = response.json();
+const admins =await response.json();
 
 const admin = admins.find((item)=>
-item.password = password &&
+item.password === password &&
 item.role === "admin"
 )
 if(!admin){

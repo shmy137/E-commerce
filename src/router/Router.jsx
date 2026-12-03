@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Route, Routes } from "react-router-dom";
+import { Route, Routes, useLocation } from "react-router-dom";
 import Home from "../pages/Home.jsx";
 import Navbar from "../components/Navbar.jsx";
 import Products from "../pages/Products.jsx";
@@ -18,13 +18,21 @@ import OrderSuccess from "../pages/OrderSuccess.jsx";
 import Orders from "../pages/Order.jsx";
 import Wishlist from "../pages/Wishlist.jsx";
 import PublicRoute from "../components/PublicRoute.jsx";
+import AdminLogin from "../Admin/pages/AdminLogin.jsx";
+import AdminDashboard from "../Admin/pages/AdminDashboard.jsx";
+import AdminLayout from "../Admin/pages/Layout.jsx";
+import AdminProducts from "../Admin/pages/Products.jsx";
+import AdminOrders from "../Admin/pages/Orders.jsx";
+import AdminCustomers from "../Admin/pages/Customers.jsx";
 
 function Router() {
+  const location = useLocation();
+  const isAdminRoute = location.pathname.startsWith("/admin");
   return (
     <div>
       <ScrolltoTop />
-      <Navbar />
-      <main className="pt-16">
+      {!isAdminRoute && <Navbar />}
+      <main className={isAdminRoute ? "" : "pt-16"}>
         <Routes>
           <Route
             path="/"
@@ -58,6 +66,18 @@ function Router() {
           <Route path="/checkout" element={<Checkout />} />
           <Route path="/order-success" element={<OrderSuccess />} />
           <Route path="/orders" element={<Orders />} />
+
+          <Route path="/admin/login" element={<AdminLogin />} />
+          <Route path="/admin" element={<AdminLayout />}>
+            <Route path="dashboard" element={<AdminDashboard />} />
+
+            <Route path="products" element={<AdminProducts />} />
+
+            <Route path="orders" element={<AdminOrders />} />
+
+            <Route path="customers" element={<AdminCustomers />} />
+
+          </Route>
 
           <Route path="*" element={<NotFound />} />
         </Routes>

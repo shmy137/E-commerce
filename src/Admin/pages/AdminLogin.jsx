@@ -1,37 +1,59 @@
-import React, { useState } from 'react'
+import React, { useState } from "react";
+import useAdmin from "../hooks/useAdmin";
+import { useNavigate } from "react-router-dom";
 
 function AdminLogin() {
+  const {login} = useAdmin();
+  const navigate = useNavigate();
 
-    const [email,setEmail] = useState();
-    const [passwrod,setPassword] = useState();
-    const [showPassword,setShowPassword] = useState(false)
-    const [loading,setLoading] = useState(false);
-    const [error,setError] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
-    const handleSubmit = (e)=>{
-e.preventDefault();
+  async function handleSubmit(e) {
+    e.preventDefault();
 
-setError("");
-setLoading(true);
+    try {
+      setError("");
+      setLoading(true);
+
+      await login(email, password);
+
+      navigate("/admin/dashboard");
+    } catch (error) {
+      setError(error.message);
+      
+    }finally{
+      setLoading(false)
     }
+  }
 
   return (
     <div>
-      <form onClick={handleSubmit}>
-
-        <input type="text" value={email}
-        onChange={()=> setEmail(e.target.value)}
-        required
+      <form onSubmit={handleSubmit}>
+        <input
+          type="text"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          required
+          className="border-s-black border-4"
         />
-        <input type={showPassword ? "text" : "password"} value={passwrod}
-        onChange={()=> setPassword(e.target.value)}
-        required
+        <input
+          type={showPassword ? "text" : "password"}
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          required
+           className="border-s-black border-4"
         />
 
-        <button type='Submit' disabled={loading}>{loading ? "....signing in.....":"sign in"}</button>
+        <button type="Submit" disabled={loading}>
+          {loading ? "....signing in....." : "sign in"}
+        </button>
       </form>
     </div>
-  )
+  );
 }
 
-export default AdminLogin
+export default AdminLogin;

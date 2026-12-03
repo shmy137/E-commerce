@@ -8,7 +8,14 @@
       "price": 12999,
       "image": "https://res.cloudinary.com/olbacptf/image/upload/v1795503510/Adidas_Ultraboost_Ligh.png",
       "description": "Lightweight running shoes with responsive cushioning.",
-      "sizes": [6, 7, 8, 9, 10, 11],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
       "color": "White",
       "quantity": 10,
       "rating": 4.7,
@@ -22,7 +29,14 @@
       "price": 7999,
       "image": "https://res.cloudinary.com/olbacptf/image/upload/v1795503510/New_Balance_574.webp",
       "description": "Comfortable sneakers with a classic silhouette.",
-      "sizes": [6, 7, 8, 9, 10, 11],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
       "color": "Grey",
       "quantity": 12,
       "rating": 4.6,
@@ -36,7 +50,14 @@
       "price": 14999,
       "image": "https://res.cloudinary.com/olbacptf/image/upload/v1795503508/Asics_Gel-Kayano_30.webp",
       "description": "Supportive running shoes designed for long-distance comfort.",
-      "sizes": [6, 7, 8, 9, 10, 11],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
       "color": "Blue",
       "quantity": 8,
       "rating": 4.7,
@@ -50,7 +71,14 @@
       "price": 8999,
       "image": "https://res.cloudinary.com/olbacptf/image/upload/v1795503510/Adidas_Samba_OG.webp",
       "description": "Retro-inspired sneakers with timeless style.",
-      "sizes": [6, 7, 8, 9, 10, 11],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
       "color": "Black",
       "quantity": 15,
       "rating": 4.7,
@@ -64,7 +92,13 @@
       "price": 5499,
       "image": "https://res.cloudinary.com/olbacptf/image/upload/v1795842692/Puma_Carina_Street.png",
       "description": "Fashion-forward sneakers with a platform sole and comfortable fit.",
-      "sizes": [4, 5, 6, 7, 8],
+      "sizes": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
       "color": "White/Pink",
       "quantity": 18,
       "rating": 4.5,
@@ -78,7 +112,16 @@
       "price": 3999,
       "image": "https://res.cloudinary.com/olbacptf/image/upload/v1795503509/Converse_Chuck_Taylor_All_Star_Lift.webp",
       "description": "Timeless canvas sneakers for everyday wear.",
-      "sizes": [4, 5, 6, 7, 8, 9, 10, 11],
+      "sizes": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
       "color": "Black",
       "quantity": 30,
       "rating": 4.8,
@@ -92,7 +135,13 @@
       "price": 5999,
       "image": "https://res.cloudinary.com/olbacptf/image/upload/v1795503508/Converse_Chuck_Taylor_All_Star.webp",
       "description": "Iconic canvas sneakers with a stylish elevated platform sole.",
-      "sizes": [4, 5, 6, 7, 8],
+      "sizes": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
       "color": "Black/White",
       "quantity": 16,
       "rating": 4.7,
@@ -106,7 +155,14 @@
       "price": 6499,
       "image": "https://res.cloudinary.com/olbacptf/image/upload/v1795503509/Reebok_Classic_Leather.webp",
       "description": "Minimal leather sneakers with a vintage-inspired design.",
-      "sizes": [4, 5, 6, 7, 8, 9],
+      "sizes": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
       "color": "White",
       "quantity": 16,
       "rating": 4.5,
@@ -120,7 +176,14 @@
       "price": 8299,
       "image": "https://res.cloudinary.com/olbacptf/image/upload/v1795503511/Nike_Dunk_Low.webp",
       "description": "Streetwear-inspired sneakers with bold styling.",
-      "sizes": [4, 5, 6, 7, 8, 9],
+      "sizes": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
       "color": "White/Black",
       "quantity": 25,
       "rating": 4.9,
@@ -134,7 +197,13 @@
       "price": 7999,
       "image": "https://res.cloudinary.com/olbacptf/image/upload/v1795503509/Nike_Air_Max_INTRLK_Lite.webp",
       "description": "Women's lifestyle sneakers featuring a sleek silhouette, soft cushioning and modern styling.",
-      "sizes": [4, 5, 6, 7, 8],
+      "sizes": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
       "color": "White/Pink",
       "quantity": 15,
       "rating": 4.7,
@@ -148,7 +217,14 @@
       "price": 7499,
       "image": "https://res.cloudinary.com/olbacptf/image/upload/v1795503511/Nike_Air_Force_1_07.webp",
       "description": "Classic everyday sneakers with a clean design.",
-      "sizes": [6, 7, 8, 9, 10, 11],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
       "color": "White",
       "quantity": 20,
       "rating": 4.8,
@@ -162,7 +238,14 @@
       "price": 9999,
       "image": "https://res.cloudinary.com/olbacptf/image/upload/v1795503509/Nike_Air_Max_INTRLK_Lite.webp",
       "description": "Retro running-inspired sneakers with a bold design and everyday comfort.",
-      "sizes": [4, 5, 6, 7, 8, 9],
+      "sizes": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
       "color": "Beige",
       "quantity": 12,
       "rating": 4.8,
@@ -176,7 +259,13 @@
       "price": 9999,
       "image": "https://res.cloudinary.com/olbacptf/image/upload/v1795503508/Puma_RS-X.webp",
       "description": "Chunky sneakers with a bold retro-inspired look.",
-      "sizes": [6, 7, 8, 9, 10],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
       "color": "Multicolor",
       "quantity": 14,
       "rating": 4.6,
@@ -190,7 +279,13 @@
       "price": 4499,
       "image": "https://res.cloudinary.com/olbacptf/image/upload/v1795503508/Puma_Hellcat.webp",
       "description": "Sporty casual sneakers with a bold design and comfortable everyday fit.",
-      "sizes": [4, 5, 6, 7, 8],
+      "sizes": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
       "color": "Black/Pink",
       "quantity": 15,
       "rating": 4.6,
@@ -204,7 +299,13 @@
       "price": 5999,
       "image": "https://res.cloudinary.com/olbacptf/image/upload/v1795842658/Puma_Suede_Classic.png",
       "description": "Iconic suede sneakers for everyday comfort.",
-      "sizes": [6, 7, 8, 9, 10],
+      "sizes": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
       "color": "Black",
       "quantity": 18,
       "rating": 4.5,
@@ -218,7 +319,14 @@
       "price": 11999,
       "image": "https://res.cloudinary.com/olbacptf/image/upload/v1795503509/Nike_Air_Max_270.webp",
       "description": "Stylish everyday sneakers with lightweight cushioning and modern design.",
-      "sizes": [4, 5, 6, 7, 8, 9],
+      "sizes": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
       "color": "White/Pink",
       "quantity": 15,
       "rating": 4.7,
@@ -227,48 +335,8 @@
   ],
   "orders": [
     {
-      "id": "87TFUocE5U4"
-    },
-    {
       "userId": "w0-HB_J04AQ",
-      "items": [
-        {
-          "id": "1",
-          "name": "Adidas Ultraboost Light",
-          "image": "https://res.cloudinary.com/olbacptf/image/upload/v1795503510/Adidas_Ultraboost_Ligh.webp",
-          "price": 12999,
-          "size": 9,
-          "quantity": 1
-        }
-      ],
-      "address": "Syed Nagar\nShaban Manzil",
-      "phone": "08590727887",
-      "total": 12999,
-      "status": "Cancelled",
-      "orderDate": "2026-11-25T08:54:14.456Z",
-      "id": "zVq4EbrnrAM"
-    },
-    {
-      "userId": "w0-HB_J04AQ",
-      "items": [
-        {
-          "id": "1",
-          "name": "Adidas Ultraboost Light",
-          "image": "https://res.cloudinary.com/olbacptf/image/upload/v1795503510/Adidas_Ultraboost_Ligh.webp",
-          "price": 12999,
-          "size": 9,
-          "quantity": 1
-        }
-      ],
-      "address": "Syed Nagar\nShaban Manzil",
-      "phone": "08590727887",
-      "total": 12999,
-      "status": "Cancelled",
-      "orderDate": "2026-11-25T08:54:57.385Z",
-      "id": "FhVafO71ujE"
-    },
-    {
-      "userId": "w0-HB_J04AQ",
+      "userName": "Shaamir Mansoor",
       "items": [
         {
           "id": "2",
@@ -276,7 +344,7 @@
           "image": "https://res.cloudinary.com/olbacptf/image/upload/v1795503510/New_Balance_574.webp",
           "price": 7999,
           "size": 7,
-          "quantity": 3
+          "quantity": 1
         },
         {
           "id": "2",
@@ -284,310 +352,99 @@
           "image": "https://res.cloudinary.com/olbacptf/image/upload/v1795503510/New_Balance_574.webp",
           "price": 7999,
           "size": 6,
-          "quantity": 2
-        }
-      ],
-      "address": "Syed Nagar\nShaban Manzil",
-      "phone": "08590727887",
-      "total": 39995,
-      "status": "Cancelled",
-      "orderDate": "2026-11-25T09:02:23.673Z",
-      "id": "GvAmyA_xeIA"
-    },
-    {
-      "userId": "w0-HB_J04AQ",
-      "items": [
-        {
-          "id": "1",
-          "name": "Adidas Ultraboost Light",
-          "image": "https://res.cloudinary.com/olbacptf/image/upload/v1795503510/Adidas_Ultraboost_Ligh.webp",
-          "price": 12999,
-          "size": 9,
           "quantity": 1
         }
       ],
-      "address": "Syed Nagar\nShaban Manzil",
-      "phone": "08590727887",
-      "total": 12999,
+      "address": "Syed Nagar asdfg\n",
+      "phone": "1224587458",
+      "total": 15998,
       "status": "Pending",
-      "orderDate": "2026-11-26T05:00:35.997Z",
-      "id": "BIF2h12qLOM"
+      "orderDate": "2026-12-03T09:01:56.520Z",
+      "id": "0NG7wn50VdM"
     },
     {
       "userId": "w0-HB_J04AQ",
+      "userName": "Shaamir Mansoor",
       "items": [
         {
           "id": "2",
           "name": "New Balance 574",
           "image": "https://res.cloudinary.com/olbacptf/image/upload/v1795503510/New_Balance_574.webp",
           "price": 7999,
-          "size": 10,
+          "size": 9,
           "quantity": 1
-        }
-      ],
-      "address": "Syed Nagar\nShaban Manzil",
-      "phone": "08590727887",
-      "total": 7999,
-      "status": "Pending",
-      "orderDate": "2026-11-26T05:02:45.941Z",
-      "id": "nDxNO-wR8i0"
-    },
-    {
-      "userId": "w0-HB_J04AQ",
-      "items": [
+        },
+        {
+          "id": "2",
+          "name": "New Balance 574",
+          "image": "https://res.cloudinary.com/olbacptf/image/upload/v1795503510/New_Balance_574.webp",
+          "price": 7999,
+          "size": 11,
+          "quantity": 1
+        },
+        {
+          "id": "2",
+          "name": "New Balance 574",
+          "image": "https://res.cloudinary.com/olbacptf/image/upload/v1795503510/New_Balance_574.webp",
+          "price": 7999,
+          "size": 6,
+          "quantity": 1
+        },
         {
           "id": "8",
           "name": "Reebok Classic Leather",
           "image": "https://res.cloudinary.com/olbacptf/image/upload/v1795503509/Reebok_Classic_Leather.webp",
           "price": 6499,
-          "size": 8,
+          "size": 5,
           "quantity": 1
-        }
-      ],
-      "address": "Syed Nagar\nS",
-      "phone": "08590727887",
-      "total": 6499,
-      "status": "Pending",
-      "orderDate": "2026-11-26T05:03:07.782Z",
-      "id": "eiX2M5XoX0Q"
-    },
-    {
-      "userId": "w0-HB_J04AQ",
-      "items": [
+        },
         {
-          "id": "5",
-          "name": "Puma Carina Street",
-          "image": "https://res.cloudinary.com/olbacptf/image/upload/v1795503508/Puma_Carina_Street.webp",
-          "price": 5499,
+          "id": "8",
+          "name": "Reebok Classic Leather",
+          "image": "https://res.cloudinary.com/olbacptf/image/upload/v1795503509/Reebok_Classic_Leather.webp",
+          "price": 6499,
           "size": 7,
           "quantity": 1
-        }
-      ],
-      "address": "Syed Nagar\nS",
-      "phone": "08590727887",
-      "total": 5499,
-      "status": "Pending",
-      "orderDate": "2026-11-26T05:04:42.314Z",
-      "id": "VV8WD3Bv3m0"
-    },
-    {
-      "userId": "w0-HB_J04AQ",
-      "items": [
+        },
         {
-          "id": "2",
-          "name": "New Balance 574",
-          "image": "https://res.cloudinary.com/olbacptf/image/upload/v1795503510/New_Balance_574.webp",
-          "price": 7999,
+          "id": "8",
+          "name": "Reebok Classic Leather",
+          "image": "https://res.cloudinary.com/olbacptf/image/upload/v1795503509/Reebok_Classic_Leather.webp",
+          "price": 6499,
+          "size": 9,
+          "quantity": 1
+        },
+        {
+          "id": "9",
+          "name": "Nike Dunk Low",
+          "image": "https://res.cloudinary.com/olbacptf/image/upload/v1795503511/Nike_Dunk_Low.webp",
+          "price": 8299,
+          "size": 9,
+          "quantity": 1
+        },
+        {
+          "id": "9",
+          "name": "Nike Dunk Low",
+          "image": "https://res.cloudinary.com/olbacptf/image/upload/v1795503511/Nike_Dunk_Low.webp",
+          "price": 8299,
           "size": 6,
           "quantity": 1
         },
         {
-          "id": "2",
-          "name": "New Balance 574",
-          "image": "https://res.cloudinary.com/olbacptf/image/upload/v1795503510/New_Balance_574.webp",
-          "price": 7999,
-          "size": 9,
-          "quantity": 1
-        }
-      ],
-      "address": "Syed Nagar\nSasdfghjk",
-      "phone": "08590727887",
-      "total": 15998,
-      "status": "Cancelled",
-      "orderDate": "2026-11-26T11:35:24.612Z",
-      "id": "ibX_qidRx5k"
-    },
-    {
-      "userId": "w0-HB_J04AQ",
-      "items": [
-        {
-          "id": "2",
-          "name": "New Balance 574",
-          "image": "https://res.cloudinary.com/olbacptf/image/upload/v1795503510/New_Balance_574.webp",
-          "price": 7999,
-          "size": 9,
-          "quantity": 1
-        },
-        {
-          "id": "3",
-          "name": "Asics Gel-Kayano 30",
-          "image": "https://res.cloudinary.com/olbacptf/image/upload/v1795503508/Asics_Gel-Kayano_30.webp",
-          "price": 14999,
-          "size": 7,
-          "quantity": 1
-        },
-        {
-          "id": "3",
-          "name": "Asics Gel-Kayano 30",
-          "image": "https://res.cloudinary.com/olbacptf/image/upload/v1795503508/Asics_Gel-Kayano_30.webp",
-          "price": 14999,
-          "size": 11,
-          "quantity": 1
-        }
-      ],
-      "address": "Syed Nagar\nSasdfghjk",
-      "phone": "08590727887",
-      "total": 37997,
-      "status": "Pending",
-      "orderDate": "2026-11-27T05:04:48.749Z",
-      "id": "Eq2ABhN7ZVE"
-    },
-    {
-      "userId": "w0-HB_J04AQ",
-      "items": [
-        {
-          "id": "3",
-          "name": "Asics Gel-Kayano 30",
-          "image": "https://res.cloudinary.com/olbacptf/image/upload/v1795503508/Asics_Gel-Kayano_30.webp",
-          "price": 14999,
-          "size": 9,
-          "quantity": 1
-        }
-      ],
-      "address": "Syed Nagar\nSasdfghjk",
-      "phone": "08590727887",
-      "total": 14999,
-      "status": "Pending",
-      "orderDate": "2026-11-27T05:05:12.979Z",
-      "id": "aXf_JKlFtfg"
-    },
-    {
-      "userId": "42-zAS5_Mto",
-      "items": [
-        {
-          "id": "3",
-          "name": "Asics Gel-Kayano 30",
-          "image": "https://res.cloudinary.com/olbacptf/image/upload/v1795503508/Asics_Gel-Kayano_30.webp",
-          "price": 14999,
-          "size": 9,
-          "quantity": 2
-        }
-      ],
-      "address": "Syed Nagar\nShaban Manzil",
-      "phone": "9876543210",
-      "total": 29998,
-      "status": "Cancelled",
-      "orderDate": "2026-11-27T06:34:19.379Z",
-      "id": "BCKqEvbY1HI"
-    },
-    {
-      "userId": "w0-HB_J04AQ",
-      "items": [
-        {
-          "id": "3",
-          "name": "Asics Gel-Kayano 30",
-          "image": "https://res.cloudinary.com/olbacptf/image/upload/v1795503508/Asics_Gel-Kayano_30.webp",
-          "price": 14999,
-          "size": 7,
-          "quantity": 1
-        },
-        {
-          "id": "3",
-          "name": "Asics Gel-Kayano 30",
-          "image": "https://res.cloudinary.com/olbacptf/image/upload/v1795503508/Asics_Gel-Kayano_30.webp",
-          "price": 14999,
-          "size": 6,
-          "quantity": 1
-        }
-      ],
-      "address": "Syed Nagar\n",
-      "phone": "08590727887",
-      "total": 29998,
-      "status": "Cancelled",
-      "orderDate": "2026-11-28T03:07:01.110Z",
-      "id": "E8850MNwocA"
-    },
-    {
-      "userId": "w0-HB_J04AQ",
-      "items": [
-        {
-          "id": "3",
-          "name": "Asics Gel-Kayano 30",
-          "image": "https://res.cloudinary.com/olbacptf/image/upload/v1795503508/Asics_Gel-Kayano_30.webp",
-          "price": 14999,
-          "size": 7,
-          "quantity": 1
-        }
-      ],
-      "address": "Syed Nagar\n",
-      "phone": "08590727887",
-      "total": 14999,
-      "status": "Pending",
-      "orderDate": "2026-11-28T03:52:50.223Z",
-      "id": "Ev9bJga8CtM"
-    },
-    {
-      "userId": "w0-HB_J04AQ",
-      "items": [
-        {
-          "id": "3",
-          "name": "Asics Gel-Kayano 30",
-          "image": "https://res.cloudinary.com/olbacptf/image/upload/v1795503508/Asics_Gel-Kayano_30.webp",
-          "price": 14999,
-          "size": 7,
-          "quantity": 1
-        },
-        {
-          "id": "3",
-          "name": "Asics Gel-Kayano 30",
-          "image": "https://res.cloudinary.com/olbacptf/image/upload/v1795503508/Asics_Gel-Kayano_30.webp",
-          "price": 14999,
-          "size": 9,
+          "id": "9",
+          "name": "Nike Dunk Low",
+          "image": "https://res.cloudinary.com/olbacptf/image/upload/v1795503511/Nike_Dunk_Low.webp",
+          "price": 8299,
+          "size": 4,
           "quantity": 1
         }
       ],
       "address": "Syed Nagar asdfg\n",
-      "phone": "8590727887",
-      "total": 29998,
+      "phone": "1224587458",
+      "total": 68391,
       "status": "Pending",
-      "orderDate": "2026-11-28T04:02:45.621Z",
-      "id": "fjHpgIf5SgQ"
-    },
-    {
-      "userId": "Pz4NB6FIA3E",
-      "items": [
-        {
-          "id": "4",
-          "name": "Adidas Samba OG",
-          "image": "https://res.cloudinary.com/olbacptf/image/upload/v1795503510/Adidas_Samba_OG.webp",
-          "price": 8999,
-          "size": 9,
-          "quantity": 1
-        },
-        {
-          "id": "6",
-          "name": "Converse Chuck Taylor All Star",
-          "image": "https://res.cloudinary.com/olbacptf/image/upload/v1795503509/Converse_Chuck_Taylor_All_Star_Lift.webp",
-          "price": 3999,
-          "size": 8,
-          "quantity": 1
-        }
-      ],
-      "address": "Bridegon ,makav",
-      "phone": "8590727887",
-      "total": 12998,
-      "status": "Pending",
-      "orderDate": "2026-11-28T05:50:15.540Z",
-      "id": "RfRszZZD300"
-    },
-    {
-      "userId": "Pz4NB6FIA3E",
-      "items": [
-        {
-          "id": "2",
-          "name": "New Balance 574",
-          "image": "https://res.cloudinary.com/olbacptf/image/upload/v1795503510/New_Balance_574.webp",
-          "price": 7999,
-          "size": 8,
-          "quantity": 1
-        }
-      ],
-      "address": "asdfghjdxfgbh",
-      "phone": "8590727887",
-      "total": 7999,
-      "status": "Pending",
-      "orderDate": "2026-11-28T05:53:39.116Z",
-      "id": "mYX4fO8F6ww"
+      "orderDate": "2026-12-03T09:39:42.006Z",
+      "id": "KF4qGDdV6Ic"
     }
   ],
   "users": [
