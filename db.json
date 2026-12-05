@@ -5,7 +5,7 @@
       "name": "Adidas Ultraboost Light",
       "brand": "Adidas",
       "category": "Men",
-      "price": 12999,
+      "price": 13002,
       "image": "https://res.cloudinary.com/olbacptf/image/upload/v1795503510/Adidas_Ultraboost_Ligh.png",
       "description": "Lightweight running shoes with responsive cushioning.",
       "sizes": [
@@ -478,25 +478,6 @@
       "id": "4NpYt80a4qc"
     },
     {
-      "userId": "w0-HB_J04AQ",
-      "items": [
-        {
-          "id": "2",
-          "name": "New Balance 574",
-          "image": "https://res.cloudinary.com/olbacptf/image/upload/v1795503510/New_Balance_574.webp",
-          "price": 7999,
-          "size": 7,
-          "quantity": 1
-        }
-      ],
-      "address": "Syed Nagar\nShaban Manzil",
-      "phone": "8590727887",
-      "total": 7999,
-      "status": "Pending",
-      "orderDate": "2026-11-25T08:50:06.376Z",
-      "id": "70usVcN74HY"
-    },
-    {
       "name": "Hari",
       "email": "hari10@gmail.com",
       "phone": "9876543210",
@@ -511,13 +492,34 @@
       "password": "123",
       "id": "Pz4NB6FIA3E",
       "address": "asdfghjdxfgbh"
+    },
+    {
+      "name": "asdf",
+      "email": "asad2@gmail.com",
+      "phone": "7896541236",
+      "password": "123",
+      "id": "bohhxopjMww"
+    },
+    {
+      "name": "aq",
+      "email": "aq@gmail.com",
+      "phone": "7896541236",
+      "password": "41",
+      "id": "smcX9pNrpLo"
+    },
+    {
+      "name": "Shaamir Mansoor",
+      "email": "shaamirmansoor7153@gmail.com",
+      "phone": "8590727887",
+      "password": "7",
+      "id": "TVLZK9DIqEo"
     }
   ],
   "admins": [
     {
       "id": "1",
       "email": "admin@example.com",
-      "password": "admin123",
+      "password": "123",
       "role": "admin"
     }
   ],

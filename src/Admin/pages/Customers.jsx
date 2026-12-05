@@ -1,24 +1,34 @@
-import React from "react";
+import React, { useState } from "react";
 import useCustomer from "../hooks/useCustomer";
-import useOrder from "../hooks/useOrder";
+import useAllOrders from "../hooks/useOrder";
 
 function Customers() {
+  const [page, setPage] = useState(1);
+  const limit = 10;
+
   const {
-    data: customers = [],
+    data,
     isLoading: customerLoading,
     error: customerError,
-  } = useCustomer();
+    isPlaceholderData,
+  } = useCustomer(page, limit);
+
   const {
     data: orders = [],
     isLoading: orderLoading,
     error: orderError,
-  } = useOrder();
+  } = useAllOrders();
 
+  const customers = data?.data || [];
+  const totalPages = data?.pages || 1;
 
+  if (customerLoading || orderLoading) {
+    return <p>Loading.....</p>;
+  }
 
-  if (customerLoading || orderLoading) return <p>Loading.....</p>;
-
-  if (customerError || orderError) return <p>{error.message}</p>;
+  if (customerError || orderError) {
+    return <p>{customerError?.message || orderError?.message}</p>;
+  }
 
   return (
     <div className="p-6">
@@ -33,21 +43,21 @@ function Customers() {
               <th className="border border-gray-300 p-3 text-left">Email</th>
               <th className="border border-gray-300 p-3 text-left">Phone</th>
               <th className="border border-gray-300 p-3 text-left">
-                Total order
+                Total Orders
               </th>
               <th className="border border-gray-300 p-3 text-left">
-                Total spent
+                Total Spent
               </th>
             </tr>
           </thead>
 
           <tbody>
             {customers.map((customer) => {
-              const customerOrder = orders.filter(
-                (order) => customer.id === order.userId,
+              const customerOrders = orders.filter(
+                (order) => String(order.userId) === String(customer.id),
               );
 
-              const totalSpent = customerOrder.reduce(
+              const totalSpent = customerOrders.reduce(
                 (sum, order) => sum + Number(order.total || 0),
                 0,
               );
@@ -55,20 +65,52 @@ function Customers() {
               return (
                 <tr key={customer.id}>
                   <td className="border border-gray-300 p-3">{customer.id}</td>
-                  <td className="border border-gray-300 p-3">{customer.name}</td>
-                  <td className="border border-gray-300 p-3">{customer.email}</td>
-                  <td className="border border-gray-300 p-3">{customer.phone}</td>
+
                   <td className="border border-gray-300 p-3">
-                    {customerOrder.length}
+                    {customer.name}
                   </td>
+
                   <td className="border border-gray-300 p-3">
-                    {totalSpent}
+                    {customer.email}
                   </td>
+
+                  <td className="border border-gray-300 p-3">
+                    {customer.phone}
+                  </td>
+
+                  <td className="border border-gray-300 p-3">
+                    {customerOrders.length}
+                  </td>
+
+                  <td className="border border-gray-300 p-3">₹{totalSpent}</td>
                 </tr>
               );
             })}
           </tbody>
         </table>
+      </div>
+
+      {/* Pagination */}
+      <div className="mt-6 flex items-center justify-center gap-4">
+        <button
+          onClick={() => setPage((prev) => prev - 1)}
+          disabled={page === 1 || isPlaceholderData}
+          className="rounded border px-4 py-2 disabled:opacity-40"
+        >
+          Previous
+        </button>
+
+        <span className="text-sm font-medium">
+          Page {page} of {totalPages}
+        </span>
+
+        <button
+          onClick={() => setPage((prev) => prev + 1)}
+          disabled={page >= totalPages || isPlaceholderData}
+          className="rounded border px-4 py-2 disabled:opacity-40"
+        >
+          Next
+        </button>
       </div>
     </div>
   );

@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Route, Routes, useLocation } from "react-router-dom";
+import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import Home from "../pages/Home.jsx";
 import Navbar from "../components/Navbar.jsx";
 import Products from "../pages/Products.jsx";
@@ -24,6 +24,9 @@ import AdminLayout from "../Admin/pages/Layout.jsx";
 import AdminProducts from "../Admin/pages/Products.jsx";
 import AdminOrders from "../Admin/pages/Orders.jsx";
 import AdminCustomers from "../Admin/pages/Customers.jsx";
+import AdminProtectedRoute from "../Admin/components/AdminProtectedRoute.jsx";
+import Dashboard from "../Admin/pages/AdminDashboard.jsx";
+import Customers from "../Admin/pages/Customers.jsx";
 
 function Router() {
   const location = useLocation();
@@ -68,15 +71,15 @@ function Router() {
           <Route path="/orders" element={<Orders />} />
 
           <Route path="/admin/login" element={<AdminLogin />} />
-          <Route path="/admin" element={<AdminLayout />}>
-            <Route path="dashboard" element={<AdminDashboard />} />
 
-            <Route path="products" element={<AdminProducts />} />
-
-            <Route path="orders" element={<AdminOrders />} />
-
-            <Route path="customers" element={<AdminCustomers />} />
-
+          <Route element={<AdminProtectedRoute />}>
+            <Route path="/admin" element={<AdminLayout />}>
+              <Route index element={<Navigate to="dashboard" replace   />} />
+              <Route path="dashboard" element={<Dashboard />} />
+              <Route path="products" element={<AdminProducts />} />
+              <Route path="orders" element={<AdminOrders />} />
+              <Route path="customers" element={<Customers />} />
+            </Route>
           </Route>
 
           <Route path="*" element={<NotFound />} />
