@@ -12,3 +12,11 @@ export async function  updateProducts({id,updatedData}) {
     )
     return response.data
 }
+
+export async function updateProductStock({ id, quantity }) {
+  const response = await axios.patch(`${API_URL}/${id}`, {
+    quantity,
+  });
+
+  return response.data;
+}

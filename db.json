@@ -38,7 +38,7 @@
         11
       ],
       "color": "Grey",
-      "quantity": 12,
+      "quantity": 9,
       "rating": 4.6,
       "featured": true
     },
@@ -59,7 +59,7 @@
         11
       ],
       "color": "Blue",
-      "quantity": 8,
+      "quantity": 10,
       "rating": 4.7,
       "featured": true
     },
@@ -335,7 +335,7 @@
   ],
   "orders": [
     {
-      "userId": "w0-HB_J04AQ",
+      "userId": "sqOd4GFXD0A",
       "userName": "Shaamir Mansoor",
       "items": [
         {
@@ -343,27 +343,19 @@
           "name": "New Balance 574",
           "image": "https://res.cloudinary.com/olbacptf/image/upload/v1795503510/New_Balance_574.webp",
           "price": 7999,
-          "size": 7,
-          "quantity": 1
-        },
-        {
-          "id": "2",
-          "name": "New Balance 574",
-          "image": "https://res.cloudinary.com/olbacptf/image/upload/v1795503510/New_Balance_574.webp",
-          "price": 7999,
-          "size": 6,
+          "size": 9,
           "quantity": 1
         }
       ],
-      "address": "Syed Nagar asdfg\n",
-      "phone": "1224587458",
-      "total": 15998,
-      "status": "Pending",
-      "orderDate": "2026-12-03T09:01:56.520Z",
-      "id": "0NG7wn50VdM"
+      "address": "Syed Nagar\nShaban Manzil",
+      "phone": "8590727887",
+      "total": 7999,
+      "status": "Cancelled",
+      "orderDate": "2026-12-05T10:11:31.600Z",
+      "id": "ZIBaa9OqX20"
     },
     {
-      "userId": "w0-HB_J04AQ",
+      "userId": "sqOd4GFXD0A",
       "userName": "Shaamir Mansoor",
       "items": [
         {
@@ -373,146 +365,34 @@
           "price": 7999,
           "size": 9,
           "quantity": 1
-        },
-        {
-          "id": "2",
-          "name": "New Balance 574",
-          "image": "https://res.cloudinary.com/olbacptf/image/upload/v1795503510/New_Balance_574.webp",
-          "price": 7999,
-          "size": 11,
-          "quantity": 1
-        },
-        {
-          "id": "2",
-          "name": "New Balance 574",
-          "image": "https://res.cloudinary.com/olbacptf/image/upload/v1795503510/New_Balance_574.webp",
-          "price": 7999,
-          "size": 6,
-          "quantity": 1
-        },
-        {
-          "id": "8",
-          "name": "Reebok Classic Leather",
-          "image": "https://res.cloudinary.com/olbacptf/image/upload/v1795503509/Reebok_Classic_Leather.webp",
-          "price": 6499,
-          "size": 5,
-          "quantity": 1
-        },
-        {
-          "id": "8",
-          "name": "Reebok Classic Leather",
-          "image": "https://res.cloudinary.com/olbacptf/image/upload/v1795503509/Reebok_Classic_Leather.webp",
-          "price": 6499,
-          "size": 7,
-          "quantity": 1
-        },
-        {
-          "id": "8",
-          "name": "Reebok Classic Leather",
-          "image": "https://res.cloudinary.com/olbacptf/image/upload/v1795503509/Reebok_Classic_Leather.webp",
-          "price": 6499,
-          "size": 9,
-          "quantity": 1
-        },
-        {
-          "id": "9",
-          "name": "Nike Dunk Low",
-          "image": "https://res.cloudinary.com/olbacptf/image/upload/v1795503511/Nike_Dunk_Low.webp",
-          "price": 8299,
-          "size": 9,
-          "quantity": 1
-        },
-        {
-          "id": "9",
-          "name": "Nike Dunk Low",
-          "image": "https://res.cloudinary.com/olbacptf/image/upload/v1795503511/Nike_Dunk_Low.webp",
-          "price": 8299,
-          "size": 6,
-          "quantity": 1
-        },
-        {
-          "id": "9",
-          "name": "Nike Dunk Low",
-          "image": "https://res.cloudinary.com/olbacptf/image/upload/v1795503511/Nike_Dunk_Low.webp",
-          "price": 8299,
-          "size": 4,
-          "quantity": 1
         }
       ],
-      "address": "Syed Nagar asdfg\n",
-      "phone": "1224587458",
-      "total": 68391,
+      "address": "Syed Nagar\nShaban Manzil",
+      "phone": "8590727887",
+      "total": 7999,
       "status": "Pending",
-      "orderDate": "2026-12-03T09:39:42.006Z",
-      "id": "KF4qGDdV6Ic"
+      "orderDate": "2026-12-05T10:13:07.400Z",
+      "id": "uoNkkvUU_5c"
     }
   ],
   "users": [
     {
+      "name": "qww",
+      "email": "a@gmail.com",
+      "phone": "1452637485",
+      "password": "1",
+      "createdAt": "2026-12-05T05:28:55.118Z",
+      "id": "dsTQOGEHVew"
+    },
+    {
       "name": "Shaamir Mansoor",
       "email": "shaamirmansoor153@gmail.com",
-      "phone": "1224587458",
+      "phone": "8590727887",
       "password": "123",
-      "id": "w0-HB_J04AQ",
-      "address": "Syed Nagar asdfg\n"
-    },
-    {
-      "name": "Shaamir Mansoor",
-      "email": "shaamirmansoor1153@gmail.com",
-      "phone": "08590727887",
-      "password": "123",
-      "id": "H5GJaLtnvhM"
-    },
-    {
-      "name": "Shaamir Mansoor",
-      "email": "shaami@gmail.com",
-      "phone": "08590727887",
-      "password": "1123",
-      "id": "qfRaHQsanFI"
-    },
-    {
-      "name": "dfghj",
-      "email": "aaa@gmail.com",
-      "phone": "12",
-      "password": "123",
-      "id": "4NpYt80a4qc"
-    },
-    {
-      "name": "Hari",
-      "email": "hari10@gmail.com",
-      "phone": "9876543210",
-      "password": "18102001",
-      "id": "42-zAS5_Mto",
+      "createdAt": "2026-12-05T06:48:40.460Z",
+      "id": "sqOd4GFXD0A",
+      "isBlocked": false,
       "address": "Syed Nagar\nShaban Manzil"
-    },
-    {
-      "name": "Shaamir Mansoor",
-      "email": "Shaamir@gmail.com",
-      "phone": "8590727887",
-      "password": "123",
-      "id": "Pz4NB6FIA3E",
-      "address": "asdfghjdxfgbh"
-    },
-    {
-      "name": "asdf",
-      "email": "asad2@gmail.com",
-      "phone": "7896541236",
-      "password": "123",
-      "id": "bohhxopjMww"
-    },
-    {
-      "name": "aq",
-      "email": "aq@gmail.com",
-      "phone": "7896541236",
-      "password": "41",
-      "id": "smcX9pNrpLo"
-    },
-    {
-      "name": "Shaamir Mansoor",
-      "email": "shaamirmansoor7153@gmail.com",
-      "phone": "8590727887",
-      "password": "7",
-      "id": "TVLZK9DIqEo"
     }
   ],
   "admins": [

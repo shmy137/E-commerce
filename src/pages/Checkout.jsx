@@ -2,8 +2,15 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import useCart from "../hooks/useCart";
-import useAuth from "../hooks/useAuth";
-import { createOrder, getUserAddress } from "../services/orderService";
+import useAuth from "../hooks/useAuth.js";
+
+import {
+  createOrder,
+  getUserAddress,
+} from "../services/orderService";
+import { getProducts,updateProducts } from "../Admin/services/productService.js";
+
+
 
 function Checkout() {
   const { cartItems, clearCart } = useCart();
@@ -61,13 +68,80 @@ function Checkout() {
     try {
       setLoading(true);
 
-      // Save latest address and phone
+      // 1. Get latest products from JSON Server
+      const products = await getProducts();
+
+      // 2. Validate stock availability
+      const stockUpdates = new Map();
+
+      for (const cartItem of cartItems) {
+        const product = products.find(
+          (item) => String(item.id) === String(cartItem.id)
+        );
+
+        if (!product) {
+          throw new Error(
+            `${cartItem.name} is no longer available`
+          );
+        }
+
+        const availableStock = Number(product.quantity);
+
+        if (!Number.isInteger(availableStock) || availableStock < 0) {
+          throw new Error(
+            `Stock information is invalid for ${product.name}`
+          );
+        }
+
+        if (
+          !Number.isInteger(cartItem.quantity) ||
+          cartItem.quantity <= 0
+        ) {
+          throw new Error(
+            `Invalid quantity for ${product.name}`
+          );
+        }
+
+        const id = String(product.id);
+
+        stockUpdates.set(
+          id,
+          {
+            product,
+            purchasedQuantity:
+              (stockUpdates.get(id)?.purchasedQuantity || 0) +
+              cartItem.quantity,
+          }
+        );
+      }
+
+      // 3. Check all products before updating any stock
+      for (const { product, purchasedQuantity } of stockUpdates.values()) {
+        if (purchasedQuantity > Number(product.quantity)) {
+          throw new Error(
+            `Only ${product.quantity} units of ${product.name} are available`
+          );
+        }
+      }
+
+      // 4. Save latest address and phone
       await updateUser({ address, phone });
 
-      // Prepare order details
+      // 5. Update product stock in JSON Server
+      for (const { product, purchasedQuantity } of stockUpdates.values()) {
+        await updateProducts({
+          id: product.id,
+          updatedData: {
+            quantity:
+              Number(product.quantity) - purchasedQuantity,
+          },
+        });
+      }
+
+      // 6. Prepare order details
       const orderData = {
         userId: user.id,
-        userName : user.name,
+        userName: user.name,
         items: cartItems.map((item) => ({
           id: item.id,
           name: item.name,
@@ -83,14 +157,22 @@ function Checkout() {
         orderDate: new Date().toISOString(),
       };
 
-      // Create order
+      // 7. Create order
       await createOrder(orderData);
 
+      // 8. Clear cart
       clearCart();
+
       navigate("/order-success");
+
     } catch (error) {
       console.error("Order failed:", error);
-      alert("Unable to place order. Please try again.");
+
+      alert(
+        error.message ||
+        "Unable to place order. Please try again."
+      );
+
     } finally {
       setLoading(false);
     }
@@ -101,6 +183,7 @@ function Checkout() {
     return (
       <div className="p-10 text-center">
         <h2>Please login to continue</h2>
+
         <button onClick={() => navigate("/login")}>
           Login
         </button>
@@ -111,6 +194,7 @@ function Checkout() {
   return (
     <main className="min-h-screen bg-background px-4 py-10 text-primary">
       <div className="mx-auto max-w-2xl">
+
         <h1 className="mb-8 border-b pb-5 text-3xl font-semibold">
           Checkout
         </h1>
@@ -133,6 +217,7 @@ function Checkout() {
               <label className="mb-2 block text-sm font-medium">
                 Full Name
               </label>
+
               <input
                 type="text"
                 value={user.name || ""}
@@ -146,6 +231,7 @@ function Checkout() {
               <label className="mb-2 block text-sm font-medium">
                 Delivery Address
               </label>
+
               <textarea
                 required
                 value={address}
@@ -161,6 +247,7 @@ function Checkout() {
               <label className="mb-2 block text-sm font-medium">
                 Phone Number
               </label>
+
               <input
                 type="tel"
                 required
@@ -179,7 +266,10 @@ function Checkout() {
             <div className="border-t pt-5">
               <div className="flex justify-between text-lg font-semibold">
                 <span>Total Amount</span>
-                <span>₹{total.toLocaleString("en-IN")}</span>
+
+                <span>
+                  ₹{total.toLocaleString("en-IN")}
+                </span>
               </div>
             </div>
 
@@ -191,6 +281,7 @@ function Checkout() {
             >
               {loading ? "Placing Order..." : "Place Order"}
             </button>
+
           </form>
         )}
       </div>
