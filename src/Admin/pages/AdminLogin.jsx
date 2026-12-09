@@ -1,15 +1,19 @@
 import React, { useState } from "react";
 import useAdmin from "../hooks/useAdmin";
-import { useNavigate } from "react-router-dom";
+import { Navigate, useNavigate } from "react-router-dom";
 
 function AdminLogin() {
-  const { login } = useAdmin();
+  const { admin, login } = useAdmin();
   const navigate = useNavigate();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+
+  if (admin) {
+    return <Navigate to="/admin/dashboard" replace />;
+  }
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -19,7 +23,7 @@ function AdminLogin() {
       setLoading(true);
 
       await login(email, password);
-      navigate("/admin/dashboard");
+      navigate("/admin/dashboard",{ replace: true })
     } catch (error) {
       setError(error.message);
     } finally {
