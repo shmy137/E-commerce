@@ -17,7 +17,7 @@
         11
       ],
       "color": "White",
-      "quantity": 7,
+      "quantity": 6,
       "rating": 4.7,
       "featured": true
     },
@@ -38,7 +38,7 @@
         11
       ],
       "color": "Grey",
-      "quantity": 2,
+      "quantity": 1,
       "rating": 4.6,
       "featured": true
     },
@@ -59,7 +59,7 @@
         11
       ],
       "color": "Blue",
-      "quantity": 10,
+      "quantity": 0,
       "rating": 4.7,
       "featured": true
     },
@@ -350,7 +350,7 @@
       "address": "Syed Nagar\nShaban Manzil",
       "phone": "8590727887",
       "total": 7999,
-      "status": "shipped",
+      "status": "delivered",
       "orderDate": "2026-12-07T04:57:40.612Z",
       "id": "4JN1ooxk-9o"
     },
@@ -458,9 +458,49 @@
       "address": "Syed Nagar\nShaban Manzil daefsvsfvsfv",
       "phone": "8590727887",
       "total": 7999,
-      "status": "pending",
+      "status": "delivered",
       "orderDate": "2026-12-07T05:34:58.018Z",
       "id": "iU7D57ZzrfI"
+    },
+    {
+      "userId": "4pyQOChT1tE",
+      "userName": "Halo",
+      "items": [
+        {
+          "id": "2",
+          "name": "New Balance 574",
+          "image": "https://res.cloudinary.com/olbacptf/image/upload/v1795503510/New_Balance_574.webp",
+          "price": 7999,
+          "size": 7,
+          "quantity": 1
+        }
+      ],
+      "address": "halo house",
+      "phone": "1234567891",
+      "total": 7999,
+      "status": "Pending",
+      "orderDate": "2026-12-09T04:52:58.778Z",
+      "id": "jKw2VgPmwdI"
+    },
+    {
+      "userId": "4pyQOChT1tE",
+      "userName": "Halo",
+      "items": [
+        {
+          "id": "2",
+          "name": "New Balance 574",
+          "image": "https://res.cloudinary.com/olbacptf/image/upload/v1795503510/New_Balance_574.webp",
+          "price": 7999,
+          "size": 7,
+          "quantity": 1
+        }
+      ],
+      "address": "halo house",
+      "phone": "1234567891",
+      "total": 7999,
+      "status": "Pending",
+      "orderDate": "2026-12-09T05:21:34.167Z",
+      "id": "1ohWJn2uYIk"
     }
   ],
   "users": [
@@ -473,6 +513,15 @@
       "id": "b4gHJ_9fdEQ",
       "address": "Syed Nagar\nShaban Manzil daefsvsfvsfv",
       "isBlocked": false
+    },
+    {
+      "name": "Halo",
+      "email": "halo@gmail.com",
+      "phone": "1234567891",
+      "password": "123",
+      "createdAt": "2026-12-09T04:52:32.298Z",
+      "id": "4pyQOChT1tE",
+      "address": "halo house"
     }
   ],
   "admins": [

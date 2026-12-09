@@ -1,14 +1,16 @@
 import React from "react";
+import { X } from "lucide-react";
 import { NavLink, useNavigate } from "react-router-dom";
 import useAdmin from "../hooks/useAdmin";
 
-function Sidebar() {
+function Sidebar({ onNavigate, onClose }) {
   const { logout } = useAdmin();
   const navigate = useNavigate();
 
   const handleLogout = async () => {
     try {
       await logout();
+      onNavigate?.();
       navigate("/admin/login");
     } catch (error) {
       console.log(error);
@@ -23,14 +25,27 @@ function Sidebar() {
   ];
 
   return (
-    <aside className="flex h-screen w-64 shrink-0 flex-col bg-primary p-5 text-white">
-      <h2 className="mb-8 text-2xl font-bold">KICKHOUSE</h2>
+    <aside className="flex h-full w-full flex-col bg-primary p-5 text-white">
+      <div className="mb-8 flex items-center justify-between">
+        <h2 className="text-2xl font-bold">KICKHOUSE</h2>
+        {onClose && (
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close navigation menu"
+            className="rounded-lg p-2 text-gray-300 hover:bg-gray-800 hover:text-white md:hidden"
+          >
+            <X size={20} />
+          </button>
+        )}
+      </div>
 
       <nav className="flex flex-col gap-3">
         {navItems.map((item) => (
           <NavLink
             key={item.path}
             to={item.path}
+            onClick={onNavigate}
             className={({ isActive }) =>
               `rounded-lg p-3 ${
                 isActive

@@ -1,17 +1,23 @@
 import React, { useState } from "react";
 import useAdminProduct from "../hooks/useProduct";
 import useUpdateProduct from "../hooks/useUpdate";
+import Search from "../components/Search";
 
 function Products() {
   const [page, setPage] = useState(1);
+  const [search, setSearch] = useState("");
   const limit = 5;
 
   const { data, isLoading, error, isPlaceholderData } = useAdminProduct(
     page,
     limit,
+    search,
   );
 
+  const { data: allProductsData } = useAdminProduct(1, 10000, "");
+
   const products = data?.data || [];
+   const allProducts = allProductsData?.data || [];
   const totalPages = data?.pages || 1;
   const totalProducts = data?.items || 0;
 
@@ -55,7 +61,7 @@ function Products() {
     return <p className="p-6 text-red-500">{error.message}</p>;
   }
 
-  const totalStock = products.reduce(
+  const totalStock = allProducts.reduce(
     (total, product) => total + Number(product.quantity || 0),
     0,
   );
@@ -119,10 +125,19 @@ function Products() {
         </div>
       </div>
 
-      {/* Products Table */}
       <div className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
         <div className="border-b border-gray-200 px-6 py-4">
-          <h2 className="font-semibold text-gray-800">All Products</h2>
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <h2 className="font-semibold text-gray-800">All Products</h2>
+            <Search
+              search={search}
+              setSearch={(value) => {
+                setSearch(value);
+                setPage(1);
+              }}
+              placeholder="Search product names..."
+            />
+          </div>
         </div>
 
         <div className="overflow-x-auto">
@@ -218,7 +233,7 @@ function Products() {
                     colSpan="6"
                     className="px-6 py-10 text-center text-gray-500"
                   >
-                    No products found.
+                    {search ? "No products match your search." : "No products found."}
                   </td>
                 </tr>
               )}

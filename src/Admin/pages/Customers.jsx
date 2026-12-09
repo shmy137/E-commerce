@@ -16,10 +16,11 @@ function Customers() {
   } = useCustomer(page, limit);
 
   const {
-    data: orders = [],
+    data: orderData,
     isLoading: orderLoading,
     error: orderError,
   } = useAllOrders();
+  const orders = orderData?.data || [];
   const {
     mutate: updateBlockStatus,
     variables: pendingBlockUpdate,

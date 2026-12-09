@@ -1,8 +1,11 @@
 import { useQuery } from "@tanstack/react-query";
 
-async function getProducts(page, limit) {
+async function getProducts(page, limit, search) {
+  const searchParam = search.trim()
+    ? `&name:contains=${encodeURIComponent(search.trim())}`
+    : "";
   const response = await fetch(
-    `http://localhost:3000/shoes?_page=${page}&_per_page=${limit}`
+    `http://localhost:3000/shoes?_page=${page}&_per_page=${limit}${searchParam}`
   );
 
   if (!response.ok) {
@@ -12,10 +15,10 @@ async function getProducts(page, limit) {
   return response.json();
 }
 
-function useProduct(page, limit) {
+function useProduct(page, limit, search = "") {
   return useQuery({
-    queryKey: ["adminsProducts", page, limit],
-    queryFn: () => getProducts(page, limit),
+    queryKey: ["adminsProducts", page, limit, search],
+    queryFn: () => getProducts(page, limit, search),
     placeholderData: (previousData) => previousData,
   });
 }

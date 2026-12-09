@@ -1,16 +1,19 @@
 import React, { useState } from "react";
 import useAdminOrder from "../hooks/useOrder";
 import useUpdatedStatus from "../hooks/useUpdatedStatus";
+import Search from "../components/Search";
 
 function Orders() {
   const [selectedOrder, setSelectedOrder] = useState(null);
 
   const [page, setPage] = useState(1);
+  const [search, setSearch] = useState("");
   const limit = 5;
 
   const { data, isLoading, error, isPlaceholderData } = useAdminOrder(
     page,
     limit,
+    search,
   );
 
   const useUpdateStatus = useUpdatedStatus();
@@ -47,6 +50,22 @@ function Orders() {
         </p>
       </div>
 
+      <div className="overflow-hidden rounded-xl border border-gray-200">
+        <div className=" border-gray-200 px-6 py-4">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <h2 className="font-semibold text-gray-800">All Orders</h2>
+            <Search
+              search={search}
+              setSearch={(value) => {
+                setSearch(value);
+                setPage(1);
+              }}
+              placeholder="Search order ID or customer..."
+            />
+          </div>
+        </div>
+      </div>
+
       {/* Orders Table */}
       <div className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
         <div className="overflow-x-auto">
@@ -66,7 +85,7 @@ function Orders() {
 
             <tbody className="divide-y divide-gray-100">
               {sortedOrders.length > 0 ? (
-                orders.map((order) => {
+                sortedOrders.map((order) => {
                   const totalProducts =
                     order.items?.reduce(
                       (total, item) => total + Number(item.quantity || 0),
