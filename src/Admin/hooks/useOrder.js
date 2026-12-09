@@ -21,18 +21,11 @@ async function getOrders(page, limit, search = "") {
       String(order.userName).toLowerCase().includes(query)
   );
 
-  const hasPagination = Number.isInteger(page) && Number.isInteger(limit) && limit > 0;
-  const start = hasPagination ? (page - 1) * limit : 0;
-  const paginatedOrders = hasPagination
-    ? filteredOrders.slice(start, start + limit)
-    : filteredOrders;
+  const start = (page - 1) * limit;
 
   return {
-    data: paginatedOrders,
-    items: filteredOrders.length,
-    pages: hasPagination
-      ? Math.max(1, Math.ceil(filteredOrders.length / limit))
-      : 1,
+    data: filteredOrders.slice(start, start + limit),
+    hasNextPage: start + limit < filteredOrders.length,
   };
 }
 

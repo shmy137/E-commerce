@@ -26,7 +26,7 @@ function Orders() {
   };
 
   const orders = data?.data || [];
-  const totalPages = data?.pages || 1;
+  const hasNextPage = data?.hasNextPage || false;
 
   const sortedOrders = [...orders].sort(
     (a, b) => new Date(b.orderDate) - new Date(a.orderDate),
@@ -186,8 +186,7 @@ function Orders() {
       {/* Pagination */}
       <div className="mt-6 flex items-center justify-between">
         <p className="text-sm text-gray-500">
-          Page <span className="font-semibold text-gray-800">{page}</span> of{" "}
-          <span className="font-semibold text-gray-800">{totalPages}</span>
+          Page <span className="font-semibold text-gray-800">{page}</span>
         </p>
 
         <div className="flex items-center gap-2">
@@ -201,7 +200,7 @@ function Orders() {
 
           <button
             onClick={() => setPage((prev) => prev + 1)}
-            disabled={page >= totalPages || isPlaceholderData}
+            disabled={!hasNextPage || isPlaceholderData}
             className="rounded-lg bg-gray-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-gray-700 disabled:cursor-not-allowed disabled:opacity-40"
           >
             Next
