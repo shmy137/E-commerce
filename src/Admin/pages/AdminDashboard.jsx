@@ -5,6 +5,7 @@ import StatCard from "../components/cards";
 import useDashboardStats from "../hooks/useDashboardStats";
 import useCustomer from "../hooks/useCustomer";
 import useAdminProduct from "../hooks/useProduct";
+import useOrder from "../hooks/useOrder";
 
 function Dashboard() {
   const { data, isLoading, error } = useDashboardStats();
@@ -15,13 +16,38 @@ function Dashboard() {
     isLoading: customerLoading,
   } = useCustomer(1, 5);
 
+
+
+  const {
+  data: orderData,
+  isLoading: orderLoading,
+} = useOrder(1, 1000);
+
+const orders = orderData?.data || [];
+
+
+  const totalRevenue = orders
+  .filter(
+    (order) =>
+      ["shipped", "delivered"].includes(
+        order.status?.toLowerCase()
+      )
+  )
+  .reduce(
+    (total, order) => total + Number(order.total || 0),
+    0
+  );
+
+
   // Products
   const {
     data: products = [],
     isLoading: productLoading,
   } = useAdminProduct();
 
-  if (isLoading) return <p className="p-6">Loading dashboard...</p>;
+ if (isLoading || orderLoading) {
+  return <p className="p-6">Loading dashboard...</p>;
+}
 
   if (error) return <p className="p-6 text-red-600">{error.message}</p>;
 
@@ -41,7 +67,7 @@ function Dashboard() {
   const stats = [
     {
       title: "Total Revenue",
-      value: `₹${data.totalRevenue.toLocaleString("en-IN")}`,
+      value: `₹${totalRevenue.toLocaleString("en-IN")}`,
     },
     {
       title: "Total Users",

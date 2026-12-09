@@ -127,18 +127,9 @@ function Checkout() {
       // 4. Save latest address and phone
       await updateUser({ address, phone });
 
-      // 5. Update product stock in JSON Server
-      for (const { product, purchasedQuantity } of stockUpdates.values()) {
-        await updateProducts({
-          id: product.id,
-          updatedData: {
-            quantity:
-              Number(product.quantity) - purchasedQuantity,
-          },
-        });
-      }
+   
 
-      // 6. Prepare order details
+      // 5. Prepare order details
       const orderData = {
         userId: user.id,
         userName: user.name,
@@ -157,10 +148,10 @@ function Checkout() {
         orderDate: new Date().toISOString(),
       };
 
-      // 7. Create order
+      // 6. Create order
       await createOrder(orderData);
 
-      // 8. Clear cart
+      // 7. Clear cart
       clearCart();
 
       navigate("/order-success");

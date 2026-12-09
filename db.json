@@ -17,7 +17,7 @@
         11
       ],
       "color": "White",
-      "quantity": 10,
+      "quantity": 7,
       "rating": 4.7,
       "featured": true
     },
@@ -38,7 +38,7 @@
         11
       ],
       "color": "Grey",
-      "quantity": 9,
+      "quantity": 2,
       "rating": 4.6,
       "featured": true
     },
@@ -335,7 +335,7 @@
   ],
   "orders": [
     {
-      "userId": "sqOd4GFXD0A",
+      "userId": "b4gHJ_9fdEQ",
       "userName": "Shaamir Mansoor",
       "items": [
         {
@@ -343,19 +343,19 @@
           "name": "New Balance 574",
           "image": "https://res.cloudinary.com/olbacptf/image/upload/v1795503510/New_Balance_574.webp",
           "price": 7999,
-          "size": 9,
+          "size": 10,
           "quantity": 1
         }
       ],
       "address": "Syed Nagar\nShaban Manzil",
       "phone": "8590727887",
       "total": 7999,
-      "status": "Cancelled",
-      "orderDate": "2026-12-05T10:11:31.600Z",
-      "id": "ZIBaa9OqX20"
+      "status": "shipped",
+      "orderDate": "2026-12-07T04:57:40.612Z",
+      "id": "4JN1ooxk-9o"
     },
     {
-      "userId": "sqOd4GFXD0A",
+      "userId": "b4gHJ_9fdEQ",
       "userName": "Shaamir Mansoor",
       "items": [
         {
@@ -363,36 +363,116 @@
           "name": "New Balance 574",
           "image": "https://res.cloudinary.com/olbacptf/image/upload/v1795503510/New_Balance_574.webp",
           "price": 7999,
-          "size": 9,
+          "size": 10,
           "quantity": 1
         }
       ],
-      "address": "Syed Nagar\nShaban Manzil",
+      "address": "Syed Nagar\nShaban Manzil daefsvsfvsfv",
       "phone": "8590727887",
       "total": 7999,
-      "status": "Pending",
-      "orderDate": "2026-12-05T10:13:07.400Z",
-      "id": "uoNkkvUU_5c"
+      "status": "cancelled",
+      "orderDate": "2026-12-07T04:58:00.420Z",
+      "id": "ENgmk2cDgZo"
+    },
+    {
+      "userId": "b4gHJ_9fdEQ",
+      "userName": "Shaamir Mansoor",
+      "items": [
+        {
+          "id": "1",
+          "name": "Adidas Ultraboost Light",
+          "image": "https://res.cloudinary.com/olbacptf/image/upload/v1795503510/Adidas_Ultraboost_Ligh.png",
+          "price": 13002,
+          "size": 11,
+          "quantity": 1
+        }
+      ],
+      "address": "Syed Nagar\nShaban Manzil daefsvsfvsfv",
+      "phone": "8590727887",
+      "total": 13002,
+      "status": "cancelled",
+      "orderDate": "2026-12-07T05:21:47.640Z",
+      "id": "_ouaKJbKeF4"
+    },
+    {
+      "userId": "b4gHJ_9fdEQ",
+      "userName": "Shaamir Mansoor",
+      "items": [
+        {
+          "id": "1",
+          "name": "Adidas Ultraboost Light",
+          "image": "https://res.cloudinary.com/olbacptf/image/upload/v1795503510/Adidas_Ultraboost_Ligh.png",
+          "price": 13002,
+          "size": 11,
+          "quantity": 1
+        }
+      ],
+      "address": "Syed Nagar\nShaban Manzil daefsvsfvsfv",
+      "phone": "8590727887",
+      "total": 13002,
+      "status": "Cancelled",
+      "orderDate": "2026-12-07T05:22:01.100Z",
+      "id": "4ygOh3BJFDQ"
+    },
+    {
+      "userId": "b4gHJ_9fdEQ",
+      "userName": "Shaamir Mansoor",
+      "items": [
+        {
+          "id": "1",
+          "name": "Adidas Ultraboost Light",
+          "image": "https://res.cloudinary.com/olbacptf/image/upload/v1795503510/Adidas_Ultraboost_Ligh.png",
+          "price": 13002,
+          "size": 8,
+          "quantity": 1
+        },
+        {
+          "id": "3",
+          "name": "Asics Gel-Kayano 30",
+          "image": "https://res.cloudinary.com/olbacptf/image/upload/v1795503508/Asics_Gel-Kayano_30.webp",
+          "price": 14999,
+          "size": 7,
+          "quantity": 1
+        }
+      ],
+      "address": "Syed Nagar\nShaban Manzil daefsvsfvsfv",
+      "phone": "8590727887",
+      "total": 28001,
+      "status": "cancelled",
+      "orderDate": "2026-12-07T05:32:50.366Z",
+      "id": "RZg2O0MGK2w"
+    },
+    {
+      "userId": "b4gHJ_9fdEQ",
+      "userName": "Shaamir Mansoor",
+      "items": [
+        {
+          "id": "2",
+          "name": "New Balance 574",
+          "image": "https://res.cloudinary.com/olbacptf/image/upload/v1795503510/New_Balance_574.webp",
+          "price": 7999,
+          "size": 6,
+          "quantity": 1
+        }
+      ],
+      "address": "Syed Nagar\nShaban Manzil daefsvsfvsfv",
+      "phone": "8590727887",
+      "total": 7999,
+      "status": "pending",
+      "orderDate": "2026-12-07T05:34:58.018Z",
+      "id": "iU7D57ZzrfI"
     }
   ],
   "users": [
-    {
-      "name": "qww",
-      "email": "a@gmail.com",
-      "phone": "1452637485",
-      "password": "1",
-      "createdAt": "2026-12-05T05:28:55.118Z",
-      "id": "dsTQOGEHVew"
-    },
     {
       "name": "Shaamir Mansoor",
       "email": "shaamirmansoor153@gmail.com",
       "phone": "8590727887",
       "password": "123",
-      "createdAt": "2026-12-05T06:48:40.460Z",
-      "id": "sqOd4GFXD0A",
-      "isBlocked": false,
-      "address": "Syed Nagar\nShaban Manzil"
+      "createdAt": "2026-12-07T04:57:08.594Z",
+      "id": "b4gHJ_9fdEQ",
+      "address": "Syed Nagar\nShaban Manzil daefsvsfvsfv",
+      "isBlocked": false
     }
   ],
   "admins": [

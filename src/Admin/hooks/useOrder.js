@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 
 async function getOrders(page, limit) {
   const response = await fetch(
-    `http://localhost:3000/orders?_page=${page}&_per_page=${limit}`
+    `http://localhost:3000/orders?_sort=-orderDate&_page=${page}&_per_page=${limit}`
   );
 
   if (!response.ok) {

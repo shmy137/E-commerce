@@ -1,6 +1,6 @@
-
 import React, { useState } from "react";
 import useAdminOrder from "../hooks/useOrder";
+import useUpdatedStatus from "../hooks/useUpdatedStatus";
 
 function Orders() {
   const [selectedOrder, setSelectedOrder] = useState(null);
@@ -8,15 +8,26 @@ function Orders() {
   const [page, setPage] = useState(1);
   const limit = 5;
 
-  const {
-    data,
-    isLoading,
-    error,
-    isPlaceholderData,
-  } = useAdminOrder(page, limit);
+  const { data, isLoading, error, isPlaceholderData } = useAdminOrder(
+    page,
+    limit,
+  );
+
+  const useUpdateStatus = useUpdatedStatus();
+
+  const handleStatusChange = (orderId, status) => {
+    useUpdateStatus.mutate({
+      orderId,
+      status,
+    });
+  };
 
   const orders = data?.data || [];
   const totalPages = data?.pages || 1;
+
+  const sortedOrders = [...orders].sort(
+    (a, b) => new Date(b.orderDate) - new Date(a.orderDate),
+  );
 
   if (isLoading) {
     return <p className="p-6 text-gray-500">Loading orders...</p>;
@@ -28,12 +39,9 @@ function Orders() {
 
   return (
     <div className="min-h-full bg-gray-50 p-6">
-
       {/* Heading */}
       <div className="mb-6">
-        <h2 className="text-2xl font-bold text-gray-800">
-          Orders
-        </h2>
+        <h2 className="text-2xl font-bold text-gray-800">Orders</h2>
         <p className="mt-1 text-sm text-gray-500">
           View and manage customer orders.
         </p>
@@ -43,37 +51,26 @@ function Orders() {
       <div className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
         <div className="overflow-x-auto">
           <table className="w-full whitespace-nowrap text-sm">
-
             <thead>
               <tr className="border-b border-gray-200 bg-gray-100 text-gray-600">
-                <th className="px-6 py-4 text-left font-semibold">
-                  Order ID
-                </th>
-                <th className="px-6 py-4 text-left font-semibold">
-                  User Name
-                </th>
+                <th className="px-6 py-4 text-left font-semibold">Order ID</th>
+                <th className="px-6 py-4 text-left font-semibold">User Name</th>
                 <th className="px-6 py-4 text-center font-semibold">
                   Total Items
                 </th>
-                <th className="px-6 py-4 text-right font-semibold">
-                  Price
-                </th>
-                <th className="px-6 py-4 text-center font-semibold">
-                  Status
-                </th>
-                <th className="px-6 py-4 text-center font-semibold">
-                  Details
-                </th>
+                <th className="px-6 py-4 text-right font-semibold">Price</th>
+                <th className="px-6 py-4 text-center font-semibold">Status</th>
+                <th className="px-6 py-4 text-center font-semibold">Details</th>
               </tr>
             </thead>
 
             <tbody className="divide-y divide-gray-100">
-              {orders.length > 0 ? (
+              {sortedOrders.length > 0 ? (
                 orders.map((order) => {
                   const totalProducts =
                     order.items?.reduce(
                       (total, item) => total + Number(item.quantity || 0),
-                      0
+                      0,
                     ) || 0;
 
                   return (
@@ -103,21 +100,42 @@ function Orders() {
                       <td className="px-6 py-4 text-right font-semibold text-gray-800">
                         ₹{Number(order.total || 0).toLocaleString("en-IN")}
                       </td>
-
-                      <td className="px-6 py-4 text-center">
-                        <span
-                          className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold ${
-                            order.status?.toLowerCase() === "delivered"
+                      {/* 
+                        // <span
+                        className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold ${
+                          order.status?.toLowerCase() === "delivered"
                               ? "bg-green-50 text-green-600"
                               : order.status?.toLowerCase() === "cancelled"
                               ? "bg-red-50 text-red-600"
-                              : order.status?.toLowerCase() === "pending"
-                              ? "bg-yellow-50 text-yellow-700"
-                              : "bg-blue-50 text-blue-600"
+                                : order.status?.toLowerCase() === "pending"
+                                  ? "bg-yellow-50 text-yellow-700"
+                                  : "bg-blue-50 text-blue-600"
+                          }`}
+                          >
+                          {order.status}
+                          // </span>*/}
+                      <td className="px-6 py-4 text-center">
+                        <select
+                          value={order.status?.toLowerCase() || "Pending"}
+                          onChange={(e) =>
+                            handleStatusChange(order.id, e.target.value)
+                          }
+                          disabled={useUpdateStatus.isPending}
+                          className={`rounded-full px-3 py-1.5 text-xs font-semibold outline-none cursor-pointer border-0 ${
+                            order.status?.toLowerCase() === "delivered"
+                              ? "bg-green-100 text-green-700"
+                              : order.status?.toLowerCase() === "shipped"
+                                ? "bg-blue-100 text-blue-700"
+                                : order.status?.toLowerCase() === "cancelled"
+                                  ? "bg-red-100 text-red-700"
+                                  : "bg-yellow-100 text-yellow-700"
                           }`}
                         >
-                          {order.status}
-                        </span>
+                          <option value="pending">Pending</option>
+                          <option value="shipped">Shipped</option>
+                          <option value="delivered">Delivered</option>
+                          <option value="cancelled">Cancelled</option>
+                        </select>
                       </td>
 
                       <td className="px-6 py-4 text-center">
@@ -142,7 +160,6 @@ function Orders() {
                 </tr>
               )}
             </tbody>
-
           </table>
         </div>
       </div>
@@ -150,8 +167,8 @@ function Orders() {
       {/* Pagination */}
       <div className="mt-6 flex items-center justify-between">
         <p className="text-sm text-gray-500">
-          Page <span className="font-semibold text-gray-800">{page}</span>{" "}
-          of <span className="font-semibold text-gray-800">{totalPages}</span>
+          Page <span className="font-semibold text-gray-800">{page}</span> of{" "}
+          <span className="font-semibold text-gray-800">{totalPages}</span>
         </p>
 
         <div className="flex items-center gap-2">
@@ -183,7 +200,6 @@ function Orders() {
             className="max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-xl bg-white p-6 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-
             {/* Modal Header */}
             <div className="mb-6 flex items-center justify-between border-b border-gray-200 pb-4">
               <div>
@@ -211,19 +227,31 @@ function Orders() {
 
               <div className="grid grid-cols-1 gap-3 text-sm sm:grid-cols-2">
                 <p className="text-gray-600">
-                  Name: <span className="font-medium text-gray-800">{selectedOrder.userName}</span>
+                  Name:{" "}
+                  <span className="font-medium text-gray-800">
+                    {selectedOrder.userName}
+                  </span>
                 </p>
 
                 <p className="text-gray-600">
-                  User ID: <span className="font-medium text-gray-800">{selectedOrder.userId}</span>
+                  User ID:{" "}
+                  <span className="font-medium text-gray-800">
+                    {selectedOrder.userId}
+                  </span>
                 </p>
 
                 <p className="text-gray-600">
-                  Phone: <span className="font-medium text-gray-800">{selectedOrder.phone || "N/A"}</span>
+                  Phone:{" "}
+                  <span className="font-medium text-gray-800">
+                    {selectedOrder.phone || "N/A"}
+                  </span>
                 </p>
 
                 <p className="text-gray-600 sm:col-span-2">
-                  Address: <span className="font-medium text-gray-800">{selectedOrder.address || "N/A"}</span>
+                  Address:{" "}
+                  <span className="font-medium text-gray-800">
+                    {selectedOrder.address || "N/A"}
+                  </span>
                 </p>
               </div>
             </div>
@@ -246,9 +274,7 @@ function Orders() {
                   />
 
                   <div className="flex-1">
-                    <p className="font-semibold text-gray-800">
-                      {item.name}
-                    </p>
+                    <p className="font-semibold text-gray-800">{item.name}</p>
 
                     <p className="mt-1 text-sm text-gray-500">
                       Size: {item.size}
@@ -274,7 +300,7 @@ function Orders() {
                   <span className="font-semibold text-gray-800">
                     {selectedOrder.items?.reduce(
                       (total, item) => total + Number(item.quantity || 0),
-                      0
+                      0,
                     ) || 0}
                   </span>
                 </div>
@@ -301,11 +327,9 @@ function Orders() {
                 </p>
               </div>
             </div>
-
           </div>
         </div>
       )}
-
     </div>
   );
 }

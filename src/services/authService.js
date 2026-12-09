@@ -1,4 +1,3 @@
-
 import axios from "axios";
 
 const USER_API = "http://localhost:3000/users";
@@ -28,7 +27,7 @@ export async function loginUser(email, password) {
   const loggedUser = response.data.find(
     (user) =>
       user.email.trim().toLowerCase() === email.trim().toLowerCase() &&
-      user.password === password
+      user.password === password,
   );
 
   if (!loggedUser) {
@@ -43,10 +42,7 @@ export async function loginUser(email, password) {
 }
 
 export async function updateUser(userId, updatedData) {
-  const response = await axios.patch(
-    `${USER_API}/${userId}`,
-    updatedData
-  );
+  const response = await axios.patch(`${USER_API}/${userId}`, updatedData);
 
   return response.data;
 }

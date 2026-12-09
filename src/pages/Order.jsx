@@ -146,11 +146,11 @@ function Orders() {
                   <div className="flex flex-wrap items-center gap-3">
                     <span
                       className={`px-3 py-1 text-xs font-semibold ${
-                        order.status === "Cancelled"
+                        order.status === "cancelled"
                           ? "bg-red-50 text-red-600"
-                          : order.status === "Delivered"
+                          : order.status === "delivered"
                             ? "bg-green-50 text-green-700"
-                            : order.status === "Shipped"
+                            : order.status === "shipped"
                               ? "bg-blue-50 text-blue-700"
                               : "bg-yellow-50 text-yellow-700"
                       }`}

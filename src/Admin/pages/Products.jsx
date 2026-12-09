@@ -1,10 +1,19 @@
-
 import React, { useState } from "react";
 import useAdminProduct from "../hooks/useProduct";
 import useUpdateProduct from "../hooks/useUpdate";
 
 function Products() {
-  const { data: products = [], isLoading, error } = useAdminProduct();
+  const [page, setPage] = useState(1);
+  const limit = 5;
+
+  const { data, isLoading, error, isPlaceholderData } = useAdminProduct(
+    page,
+    limit,
+  );
+
+  const products = data?.data || [];
+  const totalPages = data?.pages || 1;
+  const totalProducts = data?.items || 0;
 
   const { mutate, isPending, error: updateError } = useUpdateProduct();
 
@@ -34,7 +43,7 @@ function Products() {
         onSuccess: () => {
           setSelectedProduct(null);
         },
-      }
+      },
     );
   }
 
@@ -48,7 +57,7 @@ function Products() {
 
   const totalStock = products.reduce(
     (total, product) => total + Number(product.quantity || 0),
-    0
+    0,
   );
 
   const lowStock = products.filter((product) => {
@@ -57,7 +66,7 @@ function Products() {
   }).length;
 
   const outOfStock = products.filter(
-    (product) => Number(product.quantity || 0) <= 0
+    (product) => Number(product.quantity || 0) <= 0,
   ).length;
 
   function getStockStatus(quantity) {
@@ -68,12 +77,9 @@ function Products() {
 
   return (
     <div className="min-h-full bg-gray-50 p-6">
-
       {/* Heading */}
       <div className="mb-6">
-        <h1 className="text-2xl font-bold text-gray-800">
-          Products
-        </h1>
+        <h1 className="text-2xl font-bold text-gray-800">Products</h1>
         <p className="mt-1 text-sm text-gray-500">
           Manage your store products and inventory.
         </p>
@@ -81,20 +87,15 @@ function Products() {
 
       {/* Stock Summary */}
       <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
-
         <div className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
-          <p className="text-sm font-medium text-gray-500">
-            Total Products
-          </p>
+          <p className="text-sm font-medium text-gray-500">Total Products</p>
           <h3 className="mt-2 text-2xl font-bold text-gray-800">
-            {products.length}
+            {totalProducts}
           </h3>
         </div>
 
         <div className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
-          <p className="text-sm font-medium text-gray-500">
-            Total Stock
-          </p>
+          <p className="text-sm font-medium text-gray-500">Total Stock</p>
           <h3 className="mt-2 text-2xl font-bold text-blue-600">
             {totalStock}
           </h3>
@@ -104,9 +105,7 @@ function Products() {
         </div>
 
         <div className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
-          <p className="text-sm font-medium text-gray-500">
-            Stock Alerts
-          </p>
+          <p className="text-sm font-medium text-gray-500">Stock Alerts</p>
           <div className="mt-2 flex items-center gap-3">
             <span className="text-2xl font-bold text-amber-600">
               {lowStock}
@@ -118,44 +117,24 @@ function Products() {
             <span className="text-sm text-gray-500">Out</span>
           </div>
         </div>
-
       </div>
 
       {/* Products Table */}
       <div className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
-
         <div className="border-b border-gray-200 px-6 py-4">
-          <h2 className="font-semibold text-gray-800">
-            All Products
-          </h2>
-          <p className="mt-1 text-sm text-gray-500">
-            View and update your product details.
-          </p>
+          <h2 className="font-semibold text-gray-800">All Products</h2>
         </div>
 
         <div className="overflow-x-auto">
           <table className="w-full min-w-[750px] whitespace-nowrap text-sm">
-
             <thead>
               <tr className="border-b border-gray-200 bg-gray-100 text-gray-600">
-                <th className="px-6 py-4 text-left font-semibold">
-                  Product
-                </th>
-                <th className="px-6 py-4 text-left font-semibold">
-                  Category
-                </th>
-                <th className="px-6 py-4 text-left font-semibold">
-                  Price
-                </th>
-                <th className="px-6 py-4 text-left font-semibold">
-                  Stock
-                </th>
-                <th className="px-6 py-4 text-center font-semibold">
-                  Status
-                </th>
-                <th className="px-6 py-4 text-center font-semibold">
-                  Action
-                </th>
+                <th className="px-6 py-4 text-left font-semibold">Product</th>
+                <th className="px-6 py-4 text-left font-semibold">Category</th>
+                <th className="px-6 py-4 text-left font-semibold">Price</th>
+                <th className="px-6 py-4 text-left font-semibold">Stock</th>
+                <th className="px-6 py-4 text-center font-semibold">Status</th>
+                <th className="px-6 py-4 text-center font-semibold">Action</th>
               </tr>
             </thead>
 
@@ -169,8 +148,8 @@ function Products() {
                     status === "out"
                       ? "text-red-600"
                       : status === "low"
-                      ? "text-amber-600"
-                      : "text-green-600";
+                        ? "text-amber-600"
+                        : "text-green-600";
 
                   return (
                     <tr
@@ -209,15 +188,15 @@ function Products() {
                             status === "available"
                               ? "bg-green-50 text-green-600"
                               : status === "low"
-                              ? "bg-yellow-50 text-yellow-700"
-                              : "bg-red-50 text-red-600"
+                                ? "bg-yellow-50 text-yellow-700"
+                                : "bg-red-50 text-red-600"
                           }`}
                         >
                           {status === "available"
                             ? "In Stock"
                             : status === "low"
-                            ? "Low Stock"
-                            : "Out of Stock"}
+                              ? "Low Stock"
+                              : "Out of Stock"}
                         </span>
                       </td>
 
@@ -244,7 +223,6 @@ function Products() {
                 </tr>
               )}
             </tbody>
-
           </table>
         </div>
       </div>
@@ -259,7 +237,6 @@ function Products() {
             className="max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-xl bg-white p-6 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-
             {/* Modal Header */}
             <div className="mb-6 flex items-center justify-between border-b border-gray-200 pb-4">
               <div>
@@ -282,7 +259,6 @@ function Products() {
 
             {/* Form */}
             <form onSubmit={handleSubmit} className="space-y-4">
-
               {[
                 { label: "Product Name", name: "name", type: "text" },
                 { label: "Price", name: "price", type: "number" },
@@ -335,12 +311,36 @@ function Products() {
                   {isPending ? "Saving..." : "Save Changes"}
                 </button>
               </div>
-
             </form>
           </div>
         </div>
       )}
 
+      {/* Pagination */}
+      <div className="mt-6 flex items-center justify-between">
+        <p className="text-sm text-gray-500">
+          Page <span className="font-semibold text-gray-800">{page}</span> of{" "}
+          <span className="font-semibold text-gray-800">{totalPages}</span>
+        </p>
+
+        <div className="flex items-center gap-2">
+          <button
+            onClick={() => setPage((prev) => prev - 1)}
+            disabled={page === 1 || isPlaceholderData}
+            className="rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            Previous
+          </button>
+
+          <button
+            onClick={() => setPage((prev) => prev + 1)}
+            disabled={page >= totalPages || isPlaceholderData}
+            className="rounded-lg bg-gray-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-gray-700 disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            Next
+          </button>
+        </div>
+      </div>
     </div>
   );
 }
